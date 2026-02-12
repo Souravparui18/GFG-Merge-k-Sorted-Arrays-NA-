@@ -1,0 +1,46 @@
+class Solution {
+    static class Node {
+        int value;
+        int row;
+        int col;
+
+        Node(int value, int row, int col) {
+            this.value = value;
+            this.row = row;
+            this.col = col;
+        }
+    }
+
+    public ArrayList<Integer> mergeArrays(int[][] mat) {
+        
+        ArrayList<Integer> result = new ArrayList<>();
+        
+        int n = mat.length;
+        
+        PriorityQueue<Node> pq = new PriorityQueue<>(
+            (a, b) -> Integer.compare(a.value, b.value)
+        );
+        
+        for(int i = 0; i < n; i++){
+            if(mat[i].length > 0){
+                pq.offer(new Node(mat[i][0], i, 0));
+            }
+        }
+        
+        // Step 2: Process heap
+        while(!pq.isEmpty()){
+            Node current = pq.poll();
+            
+            result.add(current.value);
+            
+            int nextCol = current.col + 1;
+            
+            // Insert next element from same row
+            if(nextCol < mat[current.row].length){
+                pq.offer(new Node(mat[current.row][nextCol], current.row, nextCol));
+            }
+        }
+        
+        return result;
+    }
+}
